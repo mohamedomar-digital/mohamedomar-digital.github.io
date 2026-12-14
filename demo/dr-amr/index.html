@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7fbfc">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>د. عمرو السكري | جراحة الفم وتجميل الأسنان — نموذج</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +30,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(247,251,252,.85);backdrop-f
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
 .brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--ink));display:grid;place-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;transition:.3s;cursor:pointer;border:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;transition:transform .3s,background-color .3s,box-shadow .3s;cursor:pointer;border:0}
 .btn-main{background:var(--teal);color:#fff;box-shadow:0 10px 25px -10px var(--teal)}
 .btn-main:hover{background:var(--teal2);transform:translateY(-2px)}
 .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
@@ -73,7 +74,7 @@ section{padding:80px 0}
 
 /* services */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:.35s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .35s,box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(11,42,60,.35);border-color:#bfe6e2}
 .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px}
 .card h3{font-size:19px;margin-bottom:6px}
@@ -138,9 +139,19 @@ footer a{color:var(--teal2);font-weight:600}
   .fab{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-up,.rv-r,.rv-l,.rv-z{opacity:1;transform:none}}
+
+html{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+a:focus-visible,button:focus-visible{outline:3px solid #f2b544;outline-offset:3px;border-radius:12px}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.skip{position:absolute;right:12px;top:-60px;background:#111;color:#fff;padding:10px 16px;border-radius:10px;z-index:99}.skip:focus{top:12px}
+.btn:active{transform:scale(.97)}
+section[id]{scroll-margin-top:80px}
+.fab{padding-bottom:env(safe-area-inset-bottom)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">تخطّى للمحتوى</a>
 
 <div class="demo">✨ <b>نموذج تجريبي</b> معمول عشان يتعرض على الدكتور — الصور والآراء والمواعيد هتتحط بعد الموافقة</div>
 
@@ -151,6 +162,7 @@ footer a{color:var(--teal2);font-weight:600}
   </div>
 </nav>
 
+<main id="main">
 <header class="hero">
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
@@ -175,7 +187,7 @@ footer a{color:var(--teal2);font-weight:600}
           مكان صورة الدكتور
         </div>
       </div>
-      <div class="chip c1">😌 بدون ألم وقلق</div>
+      <div class="chip c1">😌 هدوء وراحة</div>
       <div class="chip c2">✨ تجميل وابتسامة</div>
       <div class="chip c3">🩺 جراحة فم</div>
     </div>
@@ -194,12 +206,12 @@ footer a{color:var(--teal2);font-weight:600}
       <p>من الخلع البسيط لحد تصميم ابتسامة جديدة — كل حاجة بخطة واضحة قبل ما نبدأ.</p>
     </div>
     <div class="grid">
-      <div class="card rv-r"><div class="ic" style="background:#e3f6f4">🦷</div><h3>خلع ضرس العقل</h3><p>خلع جراحي للضروس المدفونة أو المايلة بأقل ألم وتورم.</p></div>
-      <div class="card rv-up"><div class="ic" style="background:#fff2d6">✨</div><h3>تجميل الأسنان</h3><p>فينير وتبييض وحشو تجميلي بلون السنة الطبيعي.</p></div>
-      <div class="card rv-l"><div class="ic" style="background:#e5eefc">🩺</div><h3>جراحات الفم</h3><p>تشخيص وعلاج مشاكل الفم والفك اللي محتاجة تدخل جراحي.</p></div>
-      <div class="card rv-r"><div class="ic" style="background:#fde7ec">😁</div><h3>تصميم الابتسامة</h3><p>خطة كاملة لشكل ابتسامتك قبل ما نلمس أي سنة.</p></div>
-      <div class="card rv-up"><div class="ic" style="background:#e8f7e6">🪥</div><h3>كشف واستشارة</h3><p>كشف شامل وشرح بسيط للحالة والاختيارات والتكلفة.</p></div>
-      <div class="card rv-l"><div class="ic" style="background:#f1e9fb">🛡️</div><h3>متابعة بعد العلاج</h3><p>متابعة لحد ما تطمن إن كل حاجة تمام.</p></div>
+      <div class="card rv-r"><div class="ic" aria-hidden="true" style="background:#e3f6f4">🦷</div><h3>خلع ضرس العقل</h3><p>خلع جراحي للضروس المدفونة أو المايلة بخطة واضحة وتعليمات بعد الخلع.</p></div>
+      <div class="card rv-up"><div class="ic" aria-hidden="true" style="background:#fff2d6">✨</div><h3>تجميل الأسنان</h3><p>فينير وتبييض وحشو تجميلي بلون السنة الطبيعي.</p></div>
+      <div class="card rv-l"><div class="ic" aria-hidden="true" style="background:#e5eefc">🩺</div><h3>جراحات الفم</h3><p>تشخيص وعلاج مشاكل الفم والفك اللي محتاجة تدخل جراحي.</p></div>
+      <div class="card rv-r"><div class="ic" aria-hidden="true" style="background:#fde7ec">😁</div><h3>تصميم الابتسامة</h3><p>خطة كاملة لشكل ابتسامتك قبل ما نلمس أي سنة.</p></div>
+      <div class="card rv-up"><div class="ic" aria-hidden="true" style="background:#e8f7e6">🪥</div><h3>كشف واستشارة</h3><p>كشف شامل وشرح بسيط للحالة والاختيارات والتكلفة.</p></div>
+      <div class="card rv-l"><div class="ic" aria-hidden="true" style="background:#f1e9fb">🛡️</div><h3>متابعة بعد العلاج</h3><p>متابعة لحد ما تطمن إن كل حاجة تمام.</p></div>
     </div>
     <p class="note">* قايمة الخدمات نموذج، وهتتظبط حسب اللي الدكتور بيقدمه فعلًا.</p>
   </div>
@@ -259,6 +271,7 @@ footer a{color:var(--teal2);font-weight:600}
   </div>
 </section>
 
+</main>
 <footer>
   تصميم وتطوير: <a href="https://mohamedomar-digital.github.io" target="_blank" rel="noopener">محمد عمر | Mohamed Omar</a>
 </footer>
