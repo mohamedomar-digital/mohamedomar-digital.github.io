@@ -5,7 +5,7 @@
 <meta name="author" content="Mohamed Omar">
 <meta property="og:title" content="محمد عمر — تسويق رقمي وصناعة محتوى">
 <meta property="og:description" content="مواقع وريلز وإعلانات لبراندات حقيقية.">
-<meta property="og:image" content="https://mohamedomar-digital.github.io/velmora.jpg">
+<meta property="og:image" content="https://mohamedomar-digital.github.io/intro-wide-poster.jpg">
 <meta property="og:url" content="https://mohamedomar-digital.github.io/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,11 +27,24 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 .c3d img{transition:transform .6s ease}.c3d:hover img{transform:scale(1.06)}
 .me{transform:perspective(1000px) rotateY(-8deg) rotateX(3deg);transition:transform .6s ease}.me:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
 @media(prefers-reduced-motion:reduce){.c3d,.c3d:hover,.me,.me:hover,.c3d img{transform:none!important;transition:none!important}}
+#intro{position:relative;width:100%;height:min(100vh,56.25vw);height:min(100svh,56.25vw);background:#0E0F0F;overflow:hidden}
+#intro video{width:100%;height:100%;object-fit:cover;display:block}
+#intro::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#14120F);pointer-events:none}
+#intro .ib{position:absolute;bottom:26px;inset-inline:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:2}
+#intro button,#intro .ib a{font:600 16px 'IBM Plex Sans Arabic',sans-serif;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#intro button{background:#FF8A3D;color:#14120F;border:0}
+#intro .ib a{background:rgba(20,18,15,.7);color:#F5EFE6;border:1px solid #4A4339}
+#intro button:focus-visible,#intro .ib a:focus-visible{outline:3px solid #FFD3A1;outline-offset:3px}
+@media(orientation:portrait){#intro{height:min(100vh,177.8vw);height:min(100svh,177.8vw)}}
 </style>
 </head><body>
+<section id="intro" aria-label="إنترو محمد عمر">
+<video id="iv" muted loop playsinline preload="auto" poster="intro-wide-poster.jpg"></video>
+<div class="ib"><button id="is" type="button" aria-pressed="false">🔊 شغّل الصوت</button><a href="#top">ادخل البورتفوليو ↓</a></div>
+</section>
 <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #F5EFE6; background: #14120F; min-height: 100vh">
 
-<header style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<header id="top" style="max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <div style="font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 22px">محمد عمر</div>
 <nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 16px">
 <a href="#services" style="text-decoration: none">الخدمات</a>
@@ -114,6 +127,10 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <p style="margin: 0 0 32px; color: #CFC6B8; font-size: 18px">إعلانات ريلز وتيك توك عملتها لعملائي. اضغط على أي فيديو عشان يشتغل.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px">
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
+<video controls playsinline preload="none" poster="intro-tall-poster.jpg" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="intro-tall.mp4" type="video/mp4"></video>
+<div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">محمد عمر · معمول بالذكاء الاصطناعي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">إنترو البورتفوليو، أنا وقطي الأسود</div></div>
+</div>
+<div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
 <video controls playsinline preload="none" poster="sandara-reel-poster.jpg" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="sandara-reel.mp4" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">ساندرا فيلاز · مشروع تجريبي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل الفيلا من الحفر للصالة</div></div>
 </div>
@@ -182,6 +199,12 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <footer style="max-width: 1160px; margin: 0 auto; padding: 32px 24px; font-size: 15px; color: #CFC6B8; line-height: 1.8">© 2026 محمد عمر — جميع الحقوق محفوظة. ممنوع نسخ التصاميم أو المحتوى أو استخدامهم بدون إذن كتابي.</footer>
 </div>
 <script>
+(()=>{const v=document.getElementById('iv'),b=document.getElementById('is'),m=matchMedia('(orientation:portrait)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=false;
+const play=()=>{const p=v.play();if(p)p.catch(()=>{})};
+const set=()=>{const n=m.matches?'intro-tall':'intro-wide';v.poster=n+'-poster.jpg';v.src=n+'.mp4';if(!still||on)play()};
+set();m.addEventListener('change',set);
+b.onclick=()=>{on=!on;v.muted=!on;if(on)v.currentTime=0;play();b.textContent=on?'🔇 اقفل الصوت':'🔊 شغّل الصوت';b.setAttribute('aria-pressed',on)};
+new IntersectionObserver(e=>{e[0].isIntersecting?(!still||on)&&play():v.pause()},{threshold:.2}).observe(v)})();
 (()=>{const q=(s,r=document)=>[...r.querySelectorAll(s)];
 q('h1,h2').forEach(e=>e.classList.add('rv','up'));
 q('h1 ~ *, h2 + p').forEach(e=>e.classList.add('rv','up'));
