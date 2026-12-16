@@ -64,7 +64,7 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 </style>
 </head><body>
 <section id="intro" aria-label="إنترو محمد عمر">
-<video id="iv" muted playsinline preload="auto" poster="intro-wide-poster.jpg"></video>
+<video id="iv" muted playsinline preload="auto"></video>
 <div class="ib"><button id="is" type="button" aria-pressed="false">🔊 شغّل الصوت</button><a href="#top">ادخل البورتفوليو ↓</a></div>
 </section>
 <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #F5EFE6; background: #14120F; min-height: 100vh">
@@ -227,7 +227,7 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <script>
 (()=>{const v=document.getElementById('iv'),b=document.getElementById('is'),m=matchMedia('(orientation:portrait)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=false;
 const play=()=>{const p=v.play();if(p)p.catch(()=>{})};
-const set=()=>{const n=m.matches?'intro-tall':'intro-wide';v.poster=n+'-poster.jpg';v.src=n+'.mp4';if(!still||on)play()};
+const set=()=>{const n=m.matches?'intro-tall':'intro-wide';if(still)v.poster=n+'-poster.jpg';v.src=n+'.mp4';if(!still||on)play()};
 set();m.addEventListener('change',set);
 b.onclick=()=>{on=!on;v.muted=!on;if(on)v.currentTime=0;play();b.textContent=on?'🔇 اقفل الصوت':'🔊 شغّل الصوت';b.setAttribute('aria-pressed',on)};
 new IntersectionObserver(e=>{e[0].isIntersecting?(!still||on)&&play():v.pause()},{threshold:.2}).observe(v)})();
