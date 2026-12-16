@@ -16,8 +16,6 @@
 .rv.in{opacity:1;transform:none}
 .c3d.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
 .c3d.rv.in:hover{transform:perspective(900px) rotateX(4deg) rotateY(-6deg) translateY(-8px)}
-#mq{overflow:hidden;background:#FF8A3D;color:#14120F;padding:14px 0;font-family:'Readex Pro',sans-serif;font-weight:700;font-size:clamp(22px,3vw,34px);white-space:nowrap;direction:ltr}
-#mq div{display:inline-block;will-change:transform}#mq div+div{display:block;opacity:.55}
 html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 body{margin:0;background:#14120F}
@@ -36,10 +34,37 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 #intro .ib a{background:rgba(20,18,15,.7);color:#F5EFE6;border:1px solid #4A4339}
 #intro button:focus-visible,#intro .ib a:focus-visible{outline:3px solid #FFD3A1;outline-offset:3px}
 @media(orientation:portrait){#intro{height:min(100vh,177.8vw);height:min(100svh,177.8vw)}}
+
+.bx{opacity:0!important}.bo{opacity:1;animation:bo .5s cubic-bezier(.2,.8,.3,1)}@keyframes bo{from{opacity:0;scale:.965}}
+#sw{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+#sw u{opacity:0;position:absolute;left:0;top:0;width:17px;height:24px;filter:drop-shadow(0 2px 4px #000)}
+#sw s{opacity:0;position:absolute;left:0;top:0;border:1.5px solid #35c8ff;background:rgba(53,200,255,.09);text-decoration:none;box-shadow:0 0 24px rgba(53,200,255,.18)}
+#sw s::before,#sw s::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #35c8ff}
+#sw s::before{top:-5px;left:-5px}#sw s::after{bottom:-5px;right:-5px}
+#cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform}
+#cur svg{display:block;width:46px;height:46px;filter:drop-shadow(0 8px 18px rgba(255,122,42,.55)) drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:transform .13s;transform-origin:6px 4px}
+#cur.dn svg{transform:scale(.78)}
+#cur b{position:absolute;left:34px;top:36px;font:600 15px 'IBM Plex Sans Arabic',sans-serif;background:#FF8A3D;color:#14120F;border-radius:10px;padding:4px 12px;white-space:nowrap}
+.rp{position:fixed;z-index:59;width:16px;height:16px;margin:-8px;border-radius:50%;border:3px solid #FF8A3D;pointer-events:none;animation:rp .6s ease-out forwards}
+@keyframes rp{to{transform:scale(6);opacity:0}}
+.hold{opacity:0!important;transform:translateY(34px) scale(.97)!important}
+.hit{animation:hit .7s ease-out}@keyframes hit{0%{box-shadow:0 0 0 0 rgba(255,138,61,.7)}100%{box-shadow:0 0 0 26px rgba(255,138,61,0)}}
+#gd{position:fixed;inset-inline-end:12px;top:20vh;z-index:55;display:flex;flex-direction:column;align-items:flex-end;gap:8px;border:0;background:none;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:scale(.4);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1),visibility .4s}
+#gd.on{opacity:1;visibility:visible;transform:none}
+#gd i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FF8A3D;box-shadow:0 10px 30px rgba(255,122,42,.45),0 4px 12px rgba(0,0,0,.5);animation:bob 1.8s ease-in-out infinite}
+#gd svg{width:26px;height:26px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#gd.pt svg{transform:rotate(-90deg)}#gd span{transition:opacity .3s}#gd:not(.pt) span{opacity:0}
+#gd span{font:600 15px 'IBM Plex Sans Arabic',sans-serif;background:#14120F;color:#F5EFE6;border:1px solid #FF8A3D;border-radius:999px;padding:6px 14px;white-space:nowrap}
+#gd:focus-visible{outline:3px solid #FFD3A1;outline-offset:5px;border-radius:999px}
+#gd.inv i{background:#14120F}#gd.inv path{stroke:#FF8A3D}
+@keyframes bob{50%{transform:translateY(7px)}}
+.wg{animation:wg 1.5s ease-in-out infinite!important}@keyframes wg{50%{box-shadow:0 0 0 12px rgba(20,18,15,.22),0 14px 40px rgba(0,0,0,.4)}}
+@media(max-width:700px){#cur svg{width:38px;height:38px}#cur b{font-size:13px;top:30px;left:28px}#gd{inset-inline-end:8px}#gd i{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#cur{display:none}#gd i,.wg{animation:none!important}}
 </style>
 </head><body>
 <section id="intro" aria-label="إنترو محمد عمر">
-<video id="iv" muted loop playsinline preload="auto" poster="intro-wide-poster.jpg"></video>
+<video id="iv" muted playsinline preload="auto" poster="intro-wide-poster.jpg"></video>
 <div class="ib"><button id="is" type="button" aria-pressed="false">🔊 شغّل الصوت</button><a href="#top">ادخل البورتفوليو ↓</a></div>
 </section>
 <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #F5EFE6; background: #14120F; min-height: 100vh">
@@ -59,6 +84,7 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <div style="font-size: 16px; color: #FFB86B; font-weight: 600; margin-bottom: 16px">محمد عمر · تسويق رقمي وصناعة محتوى · القاهرة</div>
 <h1 style="font-family: 'Readex Pro', sans-serif; font-size: clamp(34px, 7vw, 60px); line-height: 1.2; margin: 0 0 24px; font-weight: 700; max-width: 880px">بحوّل مشروعك لمحتوى بيتشاف، وإعلانات بتجيب عملاء</h1>
 <p style="font-size: 20px; line-height: 1.8; color: #CFC6B8; margin: 0 0 36px; max-width: 680px">بخطط المحتوى، وبعمل مونتاج ريلز وتيك توك، وبجهّز إعلانات فيسبوك وإنستجرام وجوجل، وبصمم صفحات هبوط تخلي العميل يطلب بسهولة. شغّال فريلانس من ٢٠٢٠، ومتاح للشغل عن بعد.</p>
+<div id="hrs" style="display: inline-flex; align-items: center; gap: 14px; margin: -8px 0 28px; padding: 10px 20px; border-radius: 18px; background: #FF8A3D; color: #14120F; font-size: 18px; font-weight: 600; line-height: 1.5"><b dir="ltr" style="font-family: 'Readex Pro', sans-serif; font-size: 38px; line-height: 1; min-width: 1.35em; text-align: center; font-variant-numeric: tabular-nums">72</b><span>ساعة شغل وبس، أخدها مني الـ <bdi lang="en">Portfolio</bdi> ده</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 32px; max-width: 680px">
 <a href="https://vt.tiktok.com/ZS9aJqqCJNsCT-SPdAd/" target="_blank" rel="noopener" style="flex: 1 1 180px; display: block; padding: 14px 16px; border: 1px solid #4A4339; border-radius: 16px; background: rgba(255,138,61,0.08); color: #CFC6B8; text-decoration: none; line-height: 1.6"><span style="display: block; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px; color: #FF8A3D">+20 ألف</span>فيديو على تيك توك اتعمل بصوت «حريف» اللي عملته</a>
 <a href="https://www.instagram.com/mohamedomar.digital/" target="_blank" rel="noopener" style="flex: 1 1 180px; display: block; padding: 14px 16px; border: 1px solid #4A4339; border-radius: 16px; background: rgba(255,138,61,0.08); color: #CFC6B8; text-decoration: none; line-height: 1.6"><span style="display: block; font-family: 'Readex Pro', sans-serif; font-weight: 700; font-size: 26px; color: #FF8A3D">13.8 ألف</span>متابع على إنستجرام</a>
@@ -74,7 +100,7 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 </div>
 </section>
 
-<div id="mq"><div>مواقع • ريلز • إعلانات ميتا • جوجل أدز • مونتاج • صفحات هبوط • مواقع • ريلز • إعلانات ميتا • جوجل أدز • مونتاج • صفحات هبوط •</div><div>Websites • Reels • Meta Ads • Google Ads • Editing • Landing Pages • Websites • Reels • Meta Ads • Google Ads • Editing • Landing Pages •</div></div>
+
 <section id="services" style="background: #1E1B17; padding: 72px 24px">
 <div style="max-width: 1160px; margin: 0 auto">
 <h2 style="font-family: 'Readex Pro', sans-serif; font-size: 36px; margin: 0 0 32px">بقدّم إيه</h2>
@@ -220,4 +246,80 @@ const mq=document.getElementById('mq');
 function f(){if(!mq)return;const r=mq.getBoundingClientRect(),v=innerHeight;mq.firstElementChild.style.transform='translateX('+((r.top-v)*.4).toFixed(1)+'px)';mq.lastElementChild.style.transform='translateX('+(-(r.top-v)*.4-700).toFixed(1)+'px)'}
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f();})();
 </script>
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 46 46"><path d="M5 3 40 19.5 24.5 24.5 18.5 40Z" fill="#FF8A3D" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg><b>محمد</b></div>
+<button id="gd" type="button" aria-label="انزل للقسم الجاي"><i><svg viewBox="0 0 26 26" fill="none"><path d="M13 4v17M5.5 14 13 21.5 20.5 14" stroke="#14120F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>الخدمات</span></button>
+<script>
+{const $=s=>document.querySelector(s),v=$('#iv'),enter=$('#intro .ib a'),cur=$('#cur'),gd=$('#gd'),top0=$('#top'),hero=top0.nextElementSibling;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const h1=hero.querySelector('h1'),par=h1.nextElementSibling,hrs=$('#hrs'),stats=[...h1.parentElement.querySelectorAll('a')].filter(a=>a.querySelector('span')),pic=hero.querySelector('.me');
+const rest=[...h1.parentElement.children].filter(e=>e!==h1&&e!==par&&e!==hrs&&!e.contains(stats[0])&&h1.compareDocumentPosition(e)&4);
+const held=[h1,par,hrs,...stats,...rest,pic].filter(Boolean);
+let phase='intro',x=innerWidth*.5,y=innerHeight+60;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),live=()=>phase==='tour';
+const put=()=>cur.style.transform=`translate(${x}px,${y}px)`;
+const show=e=>{e.classList.remove('hold')};
+// the pointer chases the element even while the page is scrolling
+const go=(el,ms,fx=.5,fy=.5)=>new Promise(done=>{const sx=x,sy=y,t0=performance.now(),bend=Math.min(120,innerWidth*.12);
+ const f=t=>{if(!live())return done();const u=Math.min(1,(t-t0)/ms),k=u<.5?4*u*u*u:1-(-2*u+2)**3/2,r=el.getBoundingClientRect();
+ const tx=r.left+r.width*fx,ty=Math.min(innerHeight-70,Math.max(20,r.top+r.height*fy));
+ x=sx+(tx-sx)*k+Math.sin(k*Math.PI)*bend;y=sy+(ty-sy)*k;put();u<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+const click=async()=>{if(!live())return;cur.classList.add('dn');const r=document.createElement('div');r.className='rp';r.style.left=x+4+'px';r.style.top=y+4+'px';document.body.append(r);setTimeout(()=>r.remove(),700);await wait(130);cur.classList.remove('dn')};
+const hit=e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')};
+const scrollTo_=el=>el.scrollIntoView({behavior:'smooth',block:'start'});
+const near=async(el)=>{const r=el.getBoundingClientRect();const d=r.bottom>innerHeight-24?Math.min(r.bottom-innerHeight+70,r.top-70):r.top<50?r.top-innerHeight*.15:0;if(d){scrollBy({top:d,behavior:'smooth'});await wait(450)}};
+async function tour(jump){if(phase!=='intro')return;phase='tour';put();cur.style.opacity=1;
+ if(!jump){await go(enter,1300,.5,.45);await click();hit(enter)}else{x=innerWidth*.5;y=innerHeight*.6}
+ if(!live())return;scrollTo_(top0);await wait(850);
+ for(const[e,ms,fx,fy]of[[h1,900,.3,.6],[par,650,.35,.5],[hrs,600,.8,.6],...stats.map(s=>[s,520,.5,.55]),...rest.slice(0,1).map(s=>[s,520,.5,.5]),...(pic?[[pic,900,.5,.45]]:[])]){
+  if(!live())return;await near(e);await go(e,ms,fx,fy);if(!live())return;await click();show(e);if(e===rest[0])rest.forEach(show);if(e===hrs)count();if(stats.includes(e)||e===pic||e===hrs)hit(e);await wait(260)}
+ await wait(500);if(live())guide()}
+const count=()=>{const b=hrs.firstElementChild,t0=performance.now(),f=t=>{const u=Math.min(1,(t-t0)/1100);b.textContent=Math.round(72*(1-(1-u)**3));u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+const secs=[['#services','الخدمات'],['#work','أعمالي'],['#videos','فيديوهات'],['#contact','تواصل معايا']].map(([q,n])=>({e:$(q),n}));
+const wa=$('#contact a[href*="wa.me"],#contact a[href*="whatsapp"]');let now=-1,tm;
+function guide(){if(phase==='guide')return;phase='guide';held.forEach(show);cur.style.opacity=0;gd.classList.add('on');track()}
+function track(){if(phase!=='guide')return;const max=document.documentElement.scrollHeight-innerHeight;gd.style.top=18+Math.min(1,scrollY/max)*56+'vh';
+ gd.classList.toggle('on',scrollY>innerHeight*.35);
+ let k=-1;secs.forEach((s,i)=>{if(s.e.getBoundingClientRect().top<innerHeight*.5)k=i});
+ if(k!==now){now=k;clearTimeout(tm);const lab=gd.lastElementChild;gd.classList.toggle('inv',k===3);
+  if(k>=0){lab.textContent=secs[k].n;gd.classList.add('pt');if(k<3)tm=setTimeout(()=>{gd.classList.remove('pt');lab.textContent=secs[k+1].n},1700);else lab.textContent='كلّمني هنا'}
+  else{gd.classList.remove('pt');lab.textContent=secs[0].n}
+  if(wa)wa.classList.toggle('wg',k===3)}}
+gd.onclick=()=>{const n=secs[Math.min(3,now+1)];if(now===3&&wa)wa.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});else n.e.scrollIntoView({behavior:still?'auto':'smooth'})};
+addEventListener('scroll',()=>requestAnimationFrame(track),{passive:true});addEventListener('resize',track);
+const stop=()=>{if(phase!=='guide')guide()};
+for(const n of['wheel','touchmove'])addEventListener(n,stop,{passive:true});
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Tab','Escape'].includes(e.key)&&!(e.key===' '&&e.target.id==='is'))stop()});
+addEventListener('pointerdown',e=>{if(phase==='tour')stop()});
+// swarm: small pointers gather, draw a box over each card, then the card opens
+if(!still){const ov=document.createElement('div');ov.id='sw';ov.setAttribute('aria-hidden','true');document.body.append(ov);
+ const ARW='<svg viewBox="0 0 14 20" width="17" height="24"><path d="M1 1v15l4-4 3 7 2.5-1-3-7h5.5z" fill="#fff" stroke="#000"/></svg>';
+ const items=[...document.querySelectorAll('#services h2,#services h2 ~ div > div,#work h2,#work .c3d,#videos h2,#videos h2 + p,#videos .c3d,#contact h2,#contact h2 + p,#contact a')];
+ items.forEach(e=>{e.classList.remove('rv','l','r','up','zm','in');e.style.transitionDelay='';e.classList.add('bx')});
+ const E=t=>t<=0?0:t>=1?1:t<.5?4*t*t*t:1-(-2*t+2)**3/2,mix=(a,b,t)=>a+(b-a)*t;
+ let jobs=[],on=false,seen=new Set,q=[],qt;
+ const mk=(tag,h)=>{const n=document.createElement(tag);n.innerHTML=h||'';ov.append(n);return n};
+ const open=e=>{e.classList.remove('bx');e.classList.add('bo')};
+ const end=j=>{j.c.remove();j.f&&j.f.remove();if(j.e)open(j.e)};
+ const batch=()=>{const now=performance.now(),W=innerWidth,H=innerHeight,list=q.filter(e=>e.classList.contains('bx')&&!jobs.some(j=>j.e===e));q=[];if(!list.length)return;
+  const top=Math.min(...list.map(e=>e.getBoundingClientRect().top)),G={x:W/2,y:Math.min(H*.6,Math.max(70,top-10))},extra=W<700?3:6,n=list.length+extra;
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,R=Math.max(W,H)*.7;jobs.push({e:list[i],c:mk('u',ARW),f:list[i]?mk('s'):null,t:now,at:470+i*75,a0:i/n*6.28,sx:G.x+Math.cos(a)*R,sy:G.y+Math.sin(a)*R*.7,G,wx:W*(.1+Math.random()*.8),wy:H*(.2+Math.random()*.6),ox:W*Math.random(),n:list.length})}
+  if(!on){on=true;requestAnimationFrame(tick)}};
+ const tick=now=>{const H=innerHeight;jobs=jobs.filter(j=>{const t=now-j.t,k=(t-j.at)/1000,orb={x:j.G.x+Math.cos(j.a0+t*.004)*42,y:j.G.y+Math.sin(j.a0+t*.004)*24};let x,y,o=1;
+   if(k<0){const u=E(t/430);x=mix(j.sx,orb.x,u);y=mix(j.sy,orb.y,u);o=Math.min(1,t/250)}
+   else if(j.e){const r=j.e.getBoundingClientRect();if(r.bottom<-40||r.top>H+40){end(j);return false}
+    if(k<.42){const u=E(k/.42);x=mix(orb.x,r.left,u);y=mix(orb.y,r.top,u)}
+    else if(k<.86){const u=E((k-.42)/.44);x=mix(r.left,r.right,u);y=mix(r.top,r.bottom,u);j.w=u}
+    else{if(!j.d){j.d=1;open(j.e)}const u=E((k-.86)/.75);x=mix(r.right,j.ox,u);y=mix(r.bottom,H+50,u);o=1-u;j.w=1;if(k>1.65){end(j);return false}}
+    j.f.style.cssText=`transform:translate(${r.left}px,${r.top}px);width:${r.width*(j.w||0)}px;height:${r.height*(j.w||0)}px;opacity:${k<.42?0:k<.9?1:Math.max(0,1-(k-.9)*2.6)}`}
+   else{const u=E(k/.9),v=E((k-1)/.8);x=mix(orb.x,j.wx,u);y=mix(mix(orb.y,j.wy,u),H+50,v);o=1-v;if(k>1.85){end(j);return false}}
+   j.c.style.cssText=`transform:translate(${x}px,${y}px);opacity:${o}`;return true});
+  if(jobs.length)requestAnimationFrame(tick);else on=false};
+ const boxIn=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)q.push(e.target)});clearTimeout(qt);qt=setTimeout(batch,90)},{threshold:.15});
+ const boxOut=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting){e.target.classList.remove('bo');e.target.classList.add('bx')}}),{rootMargin:'35% 0px 35% 0px'});
+ items.forEach(e=>{boxIn.observe(e);boxOut.observe(e);e.addEventListener('focusin',()=>open(e))})}
+if(still)guide();else{held.forEach(e=>e.classList.add('hold'));
+ enter.addEventListener('click',e=>{if(phase==='intro'){e.preventDefault();tour(true)}});
+ v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration-1.6)tour()});v.addEventListener('ended',()=>tour());v.addEventListener('error',()=>tour());
+ setTimeout(()=>{if(v.paused&&v.currentTime<.1)tour()},4000)}
+}</script>
 </body></html>
