@@ -66,6 +66,15 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 @media(prefers-reduced-motion:reduce){#cur{display:none}#gd i,.wg{animation:none!important}}
 </style>
 </head><body>
+<script>/* always open on the intro video: phones restore the old scroll spot, which landed on a still-empty dark section */
+(()=>{const t=(performance.getEntriesByType('navigation')[0]||{}).type,S=sessionStorage;let y=0;history.scrollRestoration='manual';
+try{const r=(S.getItem('retY')||'').split(',');if(t==='back_forward'&&Date.now()-r[1]<6e5)y=+r[0];S.removeItem('retY')}catch(e){}
+if(location.hash&&(location.hash==='#top'||t!=='navigate'))history.replaceState(null,'',location.pathname+location.search);
+if(!location.hash){scrollTo(0,0);addEventListener('load',()=>{if(y)scrollTo(0,y);else if(scrollY<innerHeight*1.5&&!window._moved)scrollTo(0,0)},{once:true})}
+addEventListener('touchmove',()=>window._moved=1,{once:true,passive:true});addEventListener('wheel',()=>window._moved=1,{once:true,passive:true});
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h[0]==='#'&&h.length>1){const el=document.querySelector(h);if(el&&!e.defaultPrevented){e.preventDefault();window._moved=1;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+ else if(a.target!=='_blank')try{S.setItem('retY',scrollY+','+Date.now())}catch(e){}})})();</script>
 <section id="intro" aria-label="إنترو محمد عمر">
 <video id="iv" muted playsinline preload="auto"></video>
 <div class="ib"><button id="is" type="button" aria-pressed="false">🔊 شغّل الصوت</button><a href="#top">ادخل البورتفوليو ↓</a></div>
@@ -161,31 +170,31 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">محمد عمر · معمول بالذكاء الاصطناعي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">إنترو البورتفوليو، أنا وقطي الأسود</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="sandara-reel-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="sandara-reel.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="sandara-reel-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="sandara-reel.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">ساندرا فيلاز · مشروع تجريبي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل الفيلا من الحفر للصالة</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls="" playsinline="" preload="none" poster="amirati-laptop-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="amirati-laptop.mp4?v=2" type="video/mp4"></video>
+<video controls="" playsinline="" preload="none" poster="amirati-laptop-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="amirati-laptop.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">أميرتي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل عرض الموقع على لابتوب</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="rashfa-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="rashfa.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="rashfa-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="rashfa.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">رشفة</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل موقع المشروبات</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="velmora-tiktak-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-tiktak.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="velmora-tiktak-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-tiktak.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">ڤيلمورا</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل الشقة اللي بتتفرش تك تك</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="velmora-tower-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-tower.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="velmora-tower-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-tower.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">ڤيلمورا</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">البرج بيتبني، وبعدين جولة جوه</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="velmora-final-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-final.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="velmora-final-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="velmora-final.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">ڤيلمورا</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">تايم لابس البناء + جولة الشقة بصوتي</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
-<video controls playsinline preload="none" poster="amirati-voice-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="amirati-voice.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="amirati-voice-poster.jpg?v=2" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0E0C0A"><source src="amirati-voice.mp4?v=3" type="video/mp4"></video>
 <div style="padding: 14px 16px"><div style="font-size: 13px; color: #FFB86B; font-weight: 600">أميرتي</div><div style="font-weight: 700; font-size: 16px; margin-top: 4px">ريل موقع المتجر الكامل بصوتي</div></div>
 </div>
 <div class="c3d" style="border-radius: 20px; overflow: hidden; background: #1E1B17; border: 1px solid #36302A">
@@ -231,10 +240,12 @@ a{color:#FFB86B}a:hover{color:#FFD3A1}
 <script>
 (()=>{const v=document.getElementById('iv'),b=document.getElementById('is'),m=matchMedia('(orientation:portrait)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=false;
 const play=()=>{const p=v.play();if(p)p.catch(()=>{})};
-const set=()=>{const n=m.matches?'intro-tall':'intro-wide';if(still)v.poster=n+'-poster.jpg?v=2';v.src=n+'.mp4?v=2';if(!still||on)play()};
+const set=()=>{const n=m.matches?'intro-tall':'intro-wide';v.poster=n+'-poster.jpg?v=2';v.src=n+'.mp4?v=2';if(!still||on)play()};
 set();m.addEventListener('change',set);
 b.onclick=()=>{on=!on;v.muted=!on;if(on)v.currentTime=0;play();b.textContent=on?'🔇 اقفل الصوت':'🔊 شغّل الصوت';b.setAttribute('aria-pressed',on)};
-new IntersectionObserver(e=>{e[0].isIntersecting?(!still||on)&&play():v.pause()},{threshold:.2}).observe(v)})();
+new IntersectionObserver(e=>{e[0].isIntersecting?(!still||on)&&play():v.pause()},{threshold:.2}).observe(v);
+// phones on battery saver block autoplay: start the video on the first touch
+for(const n of['pointerdown','touchend'])addEventListener(n,()=>{if(v.paused&&scrollY<innerHeight*.6)play()},{once:true,passive:true})})();
 (()=>{const q=(s,r=document)=>[...r.querySelectorAll(s)];
 q('h1,h2').forEach(e=>e.classList.add('rv','up'));
 q('h1 ~ *, h2 + p').forEach(e=>e.classList.add('rv','up'));
@@ -323,15 +334,14 @@ if(!still){const ov=document.createElement('div');ov.id='sw';ov.setAttribute('ar
  items.forEach(e=>{boxIn.observe(e);boxOut.observe(e);e.addEventListener('focusin',()=>open(e))})}
 if(still)guide();else{held.forEach(e=>e.classList.add('hold'));
  enter.addEventListener('click',e=>{if(phase==='intro'){e.preventDefault();tour(true)}});
- v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration-1.6)tour()});v.addEventListener('ended',()=>tour());v.addEventListener('error',()=>tour());
- setTimeout(()=>{if(v.paused&&v.currentTime<.1)tour()},4000)}
+ v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration-1.6&&scrollY<60)tour()});v.addEventListener('ended',()=>{if(scrollY<60)tour()});
+ addEventListener('scroll',()=>{if(phase==='intro'&&scrollY>90)guide()},{passive:true})}
 }</script>
 <!-- © 2026 Mohamed Omar — https://mohamedomar-digital.github.io — all rights reserved -->
 <style>img,video{-webkit-touch-callout:none;-webkit-user-drag:none}</style>
 <script>
-(()=>{const home='mohamedomar-digital.github.io',M='img,video,picture',at=e=>e.target.closest&&e.target.closest(M);
+(()=>{const M='img,video,picture',at=e=>e.target.closest&&e.target.closest(M);
 addEventListener('contextmenu',e=>{if(at(e))e.preventDefault()});addEventListener('dragstart',e=>{if(at(e))e.preventDefault()});
-document.querySelectorAll('video').forEach(v=>{v.setAttribute('controlslist','nodownload');v.disablePictureInPicture=true});
-const h=location.hostname;if(h&&h!==home&&h!=='localhost'&&h!=='127.0.0.1'&&!h.endsWith('.translate.goog')&&h!=='web.archive.org'){const a=document.createElement('a');a.href='https://'+home+'/';a.dir='rtl';a.textContent='⚠️ نسخة منقولة بدون إذن. الموقع الأصلي لمحمد عمر: '+home;a.style.cssText='position:fixed;inset:0 0 auto 0;z-index:2147483647;background:#FF8A3D;color:#14120F;font:700 17px/1.6 sans-serif;text-align:center;padding:14px;text-decoration:none';document.body.append(a)}})();
+document.querySelectorAll('video').forEach(v=>{v.setAttribute('controlslist','nodownload');v.disablePictureInPicture=true});})();
 </script>
 </body></html>
